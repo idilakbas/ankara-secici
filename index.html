@@ -1,0 +1,724 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Bugün Ankara'da Ne Yapsam? ✨</title>
+  <style>
+    :root {
+      --bg-top: #fff5f7;
+      --bg-bottom: #fce7f3;
+      --card-bg: #ffffff;
+      --accent: #ec4899;       /* Canlı gül pembesi */
+      --accent-dark: #db2777;
+      --accent-soft: #fdf2f8;
+      --accent-border: #fbcfe8;
+      --text-main: #4a2034;    /* Koyu mürdüm-kahve */
+      --text-muted: #8b5c71;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    }
+
+    body {
+      min-height: 100vh;
+      background: linear-gradient(135deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      color: var(--text-main);
+    }
+
+    .card {
+      background: var(--card-bg);
+      width: 100%;
+      max-width: 460px;
+      border-radius: 28px;
+      padding: 30px 24px;
+      box-shadow: 0 20px 40px -15px rgba(236, 72, 153, 0.22);
+      border: 1px solid rgba(251, 207, 232, 0.7);
+    }
+
+    h1 {
+      font-size: 1.5rem;
+      font-weight: 700;
+      text-align: center;
+      margin-bottom: 6px;
+      color: var(--text-main);
+    }
+
+    .subtitle {
+      text-align: center;
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-bottom: 22px;
+    }
+
+    .label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-bottom: 18px;
+    }
+
+    .options.three {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .option-btn {
+      background: var(--accent-soft);
+      border: 1.5px solid var(--accent-border);
+      color: var(--text-main);
+      padding: 11px 8px;
+      border-radius: 14px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .option-btn:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .option-btn.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+      box-shadow: 0 8px 16px -6px rgba(236, 72, 153, 0.5);
+    }
+
+    .main-btn {
+      width: 100%;
+      padding: 14px;
+      border: none;
+      border-radius: 16px;
+      background: linear-gradient(135deg, #f472b6 0%, #db2777 100%);
+      color: #ffffff;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+      box-shadow: 0 10px 20px -8px rgba(219, 39, 119, 0.55);
+      margin-top: 4px;
+    }
+
+    .main-btn:hover {
+      transform: translateY(-2px);
+    }
+
+    .main-btn:active {
+      transform: scale(0.98);
+    }
+
+    .result-box {
+      margin-top: 20px;
+      padding: 18px;
+      border-radius: 20px;
+      background: var(--accent-soft);
+      border: 1.5px dashed var(--accent-border);
+      text-align: center;
+      min-height: 115px;
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .result-box.show {
+      display: flex;
+      animation: fadeIn 0.28s ease;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .result-title {
+      font-size: 1.08rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .result-desc {
+      font-size: 0.9rem;
+      line-height: 1.45;
+      color: var(--text-main);
+    }
+
+    .result-note {
+      font-size: 0.76rem;
+      color: var(--text-muted);
+      font-style: italic;
+    }
+
+    .tags-row {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .result-tag {
+      padding: 4px 10px;
+      border-radius: 99px;
+      background: #fce7f3;
+      color: var(--accent-dark);
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .fav-btn {
+      margin: 10px auto 0;
+      padding: 8px 14px;
+      border-radius: 99px;
+      border: 1.5px solid var(--accent-border);
+      background: #ffffff;
+      color: var(--accent-dark);
+      font-size: 0.82rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .fav-btn:hover {
+      background: #fce7f3;
+    }
+
+    .fav-btn.saved {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    .fav-section {
+      margin-top: 22px;
+      padding-top: 16px;
+      border-top: 1px solid var(--accent-border);
+    }
+
+    .fav-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+
+    .fav-count {
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: var(--text-muted);
+      background: var(--accent-soft);
+      padding: 2px 8px;
+      border-radius: 99px;
+    }
+
+    .fav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-height: 180px;
+      overflow-y: auto;
+    }
+
+    .fav-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      background: var(--accent-soft);
+      border: 1px solid var(--accent-border);
+      padding: 9px 12px;
+      border-radius: 12px;
+      font-size: 0.84rem;
+    }
+
+    .fav-item-title {
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .remove-btn {
+      background: none;
+      border: none;
+      color: var(--text-muted);
+      font-size: 1rem;
+      cursor: pointer;
+      padding: 0 4px;
+    }
+
+    .remove-btn:hover {
+      color: var(--accent-dark);
+    }
+
+    .empty-fav {
+      font-size: 0.82rem;
+      color: var(--text-muted);
+      text-align: center;
+      padding: 6px 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <h1>Bugün Ankara'da Ne Yapsam? 🌸</h1>
+    <p class="subtitle">Modunu, vaktini ve bütçeni seç; sana en iyi rotayı bulayım.</p>
+
+    <span class="label">1. Şu anki modun</span>
+    <div class="options" id="mood-options">
+      <button class="option-btn active" data-value="yorgun">Yorgun</button>
+      <button class="option-btn" data-value="enerjik">Enerjik</button>
+      <button class="option-btn" data-value="uretken">Üretken</button>
+      <button class="option-btn" data-value="kararsiz">Kararsız</button>
+    </div>
+
+    <span class="label">2. Ne kadar vaktin var?</span>
+    <div class="options three" id="time-options">
+      <button class="option-btn active" data-value="kisa">30 dk</button>
+      <button class="option-btn" data-value="orta">1-2 saat</button>
+      <button class="option-btn" data-value="uzun">Yarım gün</button>
+    </div>
+
+    <span class="label">3. Bütçen nasıl?</span>
+    <div class="options" id="budget-options">
+      <button class="option-btn active" data-value="hepsi">Fark etmez</button>
+      <button class="option-btn" data-value="ucretsiz">Ücretsiz</button>
+      <button class="option-btn" data-value="kahve">Kahve / Uygun</button>
+      <button class="option-btn" data-value="simartma">Şımartma</button>
+    </div>
+
+    <button class="main-btn" id="pick-btn">Bana Öner ✨</button>
+
+    <div class="result-box" id="result-box">
+      <div class="result-title" id="result-title"></div>
+      <div class="result-desc" id="result-desc"></div>
+      <div class="tags-row">
+        <span class="result-tag" id="result-tag"></span>
+        <span class="result-tag" id="result-budget"></span>
+      </div>
+      <div class="result-note" id="result-note"></div>
+      <button class="fav-btn" id="fav-btn">♡ Favorilere Kaydet</button>
+    </div>
+
+    <div class="fav-section">
+      <div class="fav-header">
+        <span class="label" style="margin-bottom: 0;">Favorilerim</span>
+        <span class="fav-count" id="fav-count">0</span>
+      </div>
+      <div class="fav-list" id="fav-list"></div>
+    </div>
+  </div>
+
+  <script>
+    const budgetLabels = {
+      ucretsiz: "Ücretsiz",
+      kahve: "Kahve / Uygun",
+      simartma: "Şımartma"
+    };
+
+    const suggestions = {
+      yorgun: {
+        kisa: [
+          {
+            title: "Seğmenler Parkı'nda Kısa Bir Nefes",
+            desc: "Kulaklığını tak, çimlere veya banklara geçip 20-30 dakika sadece temiz hava al ve gökyüzünü izle.",
+            tag: "Doğa & Reset",
+            budget: "ucretsiz"
+          },
+          {
+            title: "Kuğulu Park & Sıcak Kahve",
+            desc: "Etrafı izleyip kafa boşaltmak için en klasik ama en huzurlu 30 dakikalık mola.",
+            tag: "Klasik Ankara",
+            budget: "kahve"
+          },
+          {
+            title: "ODTÜ Çimlerinde Kısa Bir Nefes",
+            desc: "Kampüsteysen Çarşı'dan kahveni al, çimlere veya Devrim civarına geçip 20 dakika kafa boşalt.",
+            tag: "Kampüs Reset",
+            budget: "ucretsiz"
+          },
+          {
+            title: "100. Yıl'da Sıcak Bir Çay / Kahve",
+            desc: "Kalabalıktan uzaklaşıp mahalle havasında, hiç acele etmeden yarım saatlik sakin mola.",
+            tag: "100. Yıl",
+            budget: "kahve"
+          }
+        ],
+        orta: [
+          {
+            title: "Kıtır'da Rahat Bir Mola",
+            desc: "Kasmadan, arkadaşlarla klasik bir şeyler atıştırıp bir-iki içecek eşliğinde sohbet etmek için birebir.",
+            tag: "Kıtır & Pub",
+            budget: "simartma"
+          },
+          {
+            title: "100. Yıl'da Rahat Bir Pub Akşamı",
+            desc: "Eşofmanla bile gidebileceğin samimi bir mekanda arkadaşlarınla 1-2 içecek ve muhabbet.",
+            tag: "Rahat Pub",
+            budget: "kahve"
+          },
+          {
+            title: "Bestekar'da Hafif Müzik & İçecek",
+            desc: "Çok gürültülü olmayan bir bara geçip günü yumuşakça kapat, kulüp enerjisine girmeden sosyalleş.",
+            tag: "Sakin Gece",
+            budget: "simartma"
+          },
+          {
+            title: "Bahçelievler'de Sakin Kafe & Kitap",
+            desc: "7. Cadde'nin biraz arka sokaklarında sakin bir kafeye geç, pencere kenarında kahveni yudumla.",
+            tag: "Yumuşak Kaçış",
+            budget: "kahve"
+          },
+          {
+            title: "CSO Ada Ankara'da Sergi / Tur",
+            desc: "Hızlı tempolu değil, tamamen kendi hızında gezebileceğin ferah ve ilham verici bir mola.",
+            tag: "Kültür & Huzur",
+            budget: "ucretsiz"
+          }
+        ],
+        uzun: [
+          {
+            title: "Eymir Gölü + 100. Yıl Kapanışı",
+            desc: "Gündüz göl kenarında yavaş bir yürüyüş, akşam üstü de 100. Yıl'a dönüp rahat bir yemek ve sohbet.",
+            tag: "Tam Şarj",
+            budget: "kahve"
+          },
+          {
+            title: "Eymir Gölü'nde Yavaş Yürüyüş",
+            desc: "Ağaçların arasında telefonsuz, hedefsiz, tamamen dinlenme odaklı uzun bir göl kenarı yürüyüşü.",
+            tag: "Doğa",
+            budget: "ucretsiz"
+          }
+        ]
+      },
+      enerjik: {
+        kisa: [
+          {
+            title: "ODTÜ Kampüs İçi Tempolu Tur",
+            desc: "Müzik aç, Devrim'den bölümlere ya da orman yoluna doğru hızlı adımlarla 30 dakika yürü.",
+            tag: "ODTÜ Hareket",
+            budget: "ucretsiz"
+          },
+          {
+            title: "Botanik Park'ta Tempolu Tur",
+            desc: "Atakule'nin hemen altında hızlı adımlarla 30 dakikalık enerji atma yürüyüşü.",
+            tag: "Hareket",
+            budget: "ucretsiz"
+          },
+          {
+            title: "Tunalı & Bestekar Hızlı Pre-Drink",
+            desc: "Geceden önce enerjiyi yükseltmek için hızlı bir buluşma ve favori kokteyl/bira.",
+            tag: "Isınma Turu",
+            budget: "kahve"
+          }
+        ],
+        orta: [
+          {
+            title: "Ayrancı / Kavaklıdere Keşif Rotası",
+            desc: "Ayrancı'nın ara sokaklarını yürüyerek gez, daha önce oturmadığın yeni bir üçüncü nesil kahveci dene.",
+            tag: "Keşif",
+            budget: "kahve"
+          },
+          {
+            title: "Kıtır'da Buluşma & Isınma",
+            desc: "Ekibi topla, yüksek enerjili bir başlangıç yapıp geceyi planlamaya buradan başla.",
+            tag: "Kıtır",
+            budget: "kahve"
+          },
+          {
+            title: "Bestekar / Tunalı Bar Turu",
+            desc: "Tek bir yere bağlı kalma; iki farklı barda takıl, müziği ve ortamı değişerek geceye ak.",
+            tag: "Gece Hayatı",
+            budget: "simartma"
+          },
+          {
+            title: "Kızılay / Konur'da Canlı Müzik",
+            desc: "Enerjik bir grup bulup canlı müzik olan bir mekana geç, kurtlarını dök.",
+            tag: "Canlı Müzik",
+            budget: "simartma"
+          },
+          {
+            title: "Eymir Gölü'nde Bisiklet veya Koşu",
+            desc: "Enerjini tam kullanacağın, göl manzaralı en iyi açık hava aktivitesi.",
+            tag: "Spor & Doğa",
+            budget: "ucretsiz"
+          }
+        ],
+        uzun: [
+          {
+            title: "Kite Gecesi",
+            desc: "Elektronik müzik, karanlık atmosfer ve sabaha kadar dans; enerjin tavan yaptıysa adres belli.",
+            tag: "Club / Kite",
+            budget: "simartma"
+          },
+          {
+            title: "Pixel'de Sabaha Kadar Dans",
+            desc: "Güzel bir set, kalabalık ve tam modunda bir kulüp gecesi için doğrudan Pixel rotası.",
+            tag: "Club / Pixel",
+            budget: "simartma"
+          },
+          {
+            title: "IF Performance Hall Gecesi",
+            desc: "Canlı konser veya parti gecesi için ekiple önceden ısınıp kendini müziğe bırak.",
+            tag: "IF Gecesi",
+            budget: "simartma"
+          },
+          {
+            title: "Tam Gece: Pre-Drink + Club",
+            desc: "Önce Kıtır veya Bestekar'da buluşup ısınıp ardından geç saatlere kadar Kite, Pixel veya IF'e geç.",
+            tag: "Full Gece",
+            budget: "simartma"
+          },
+          {
+            title: "Atatürk Orman Çiftliği & Gazi Bölgesi",
+            desc: "Uzun bir yürüyüş, bol temiz hava ve günün sonunda hak edilmiş bir mola.",
+            tag: "Mini Macera",
+            budget: "ucretsiz"
+          }
+        ]
+      },
+      uretken: {
+        kisa: [
+          {
+            title: "25 Dk Pomodoro & Liste",
+            desc: "Masadaki en küçük 2 işi tek oturuşta bitir, sonra kendine dışarı çıkmak için bahane yarat.",
+            tag: "Hızlı Galibiyet",
+            budget: "ucretsiz"
+          },
+          {
+            title: "ODTÜ Çarşı'da Hızlı Beyin Fırtınası",
+            desc: "Not defterini ya da tabletini aç, 30 dakikada yeni fikirlerini ve yapılacakları toparla.",
+            tag: "Kampüs Odak",
+            budget: "kahve"
+          },
+          {
+            title: "Tasarım İlhamı Toplama",
+            desc: "İster tablette ister bilgisayarda 30 dakika sadece yeni fikir, renk paleti ve referans kaydet.",
+            tag: "Yaratıcı",
+            budget: "ucretsiz"
+          }
+        ],
+        orta: [
+          {
+            title: "ODTÜ Kütüphane + Ödül Bira/Kahve",
+            desc: "90 dakika kesintisiz odaklanıp işini bitir, çıkışta 100. Yıl'da kendine güzel bir mola ısmarla.",
+            tag: "Odak & Ödül",
+            budget: "kahve"
+          },
+          {
+            title: "100. Yıl veya Bahçeli'de Çalışma Seansı",
+            desc: "Bilgisayarını al, interneti rahat bir mekanda projene ilerleme kaydet.",
+            tag: "Üretim",
+            budget: "kahve"
+          },
+          {
+            title: "CerModern'de Sergi & Not Alma",
+            desc: "Mekân ve sergi tasarımını inceleyerek görsel hafızanı tazele, sonra bahçede kahve iç.",
+            tag: "İlham",
+            budget: "kahve"
+          }
+        ],
+        uzun: [
+          {
+            title: "Gündüz ODTÜ/Kütüphane, Gece Ödül Çıkışı",
+            desc: "Günü ikiye böl: akşamüstüne kadar derin çalışma, gece de ekiple Kıtır, 100. Yıl veya IF'te kutlama!",
+            tag: "Denge",
+            budget: "simartma"
+          },
+          {
+            title: "Milli Kütüphane veya Derin Çalışma Günü",
+            desc: "Günün ilk yarısında en büyük projeni bitir, öğleden sonra çıkıp kendine küçük bir kutlama kahvesi ısmarla.",
+            tag: "Büyük İlerleme",
+            budget: "ucretsiz"
+          }
+        ]
+      },
+      kararsiz: {
+        kisa: [
+          {
+            title: "100. Yıl'dan ODTÜ A1'e Rastgele Yürüyüş",
+            desc: "Kulaklığını tak, mahalle arasında veya kampüse doğru plansız yürü; karşına çıkan ilk arkadaşınla selamlaş.",
+            tag: "Sürpriz",
+            budget: "ucretsiz"
+          },
+          {
+            title: "Kuğulu'dan Tunalı'ya Rastgele Yürüyüş",
+            desc: "Hangi ara sokağa gireceğine o an karar ver; önüne çıkan ilk tatlı yerde 15 dakika dur.",
+            tag: "Spontane",
+            budget: "kahve"
+          }
+        ],
+        orta: [
+          {
+            title: "Kıtır'a Geç, Akışına Bırak",
+            desc: "Düşünmeyi bırak, gruba 'Kıtır'dayım gelen gelsin' yaz ve muhabbete katıl.",
+            tag: "Spontane",
+            budget: "simartma"
+          },
+          {
+            title: "Arkadaşları Topla: 100. Yıl Pub",
+            desc: "Ne yapacağını düşünme, 100. Yıl'a inip en yakın arkadaşı ara ve geceye oradan başla.",
+            tag: "100. Yıl",
+            budget: "kahve"
+          },
+          {
+            title: "Tunalı - Bestekar - Seğmenler Üçgeni",
+            desc: "Önce parkta biraz hava al, sonra havanın durumuna göre en kalabalık görünen bara otur.",
+            tag: "Klasik Akış",
+            budget: "kahve"
+          },
+          {
+            title: "CerModern + Hamamönü Rotası",
+            desc: "Önce modern sanat, sonra tarihi sokaklarda yavaş bir yürüyüş ve sıcak bir içecek.",
+            tag: "Kültür Turu",
+            budget: "ucretsiz"
+          }
+        ],
+        uzun: [
+          {
+            title: "Ankara'da Kendinle Randevu (Solo Date)",
+            desc: "Önce CSO Ada Ankara veya CerModern'de bir etkinlik/sergi, ardından Tunalı'da güzel bir yemek ve kahve.",
+            tag: "Solo Date",
+            budget: "simartma"
+          },
+          {
+            title: "Sürpriz Ankara Gecesi (Kite / Pixel / IF)",
+            desc: "Şık giyin, önce Kıtır veya Bestekar'da başla; modun yükselirse Kite, Pixel ya da IF'e geç, sohbet sararsa muhabbete devam et.",
+            tag: "Akışına Bırak",
+            budget: "simartma"
+          }
+        ]
+      }
+    };
+
+    let selectedMood = "yorgun";
+    let selectedTime = "kisa";
+    let selectedBudget = "hepsi";
+    let currentItem = null;
+    let favorites = JSON.parse(localStorage.getItem("ankaraFavs") || "[]");
+
+    function setupGroup(groupId, onSelect) {
+      const group = document.getElementById(groupId);
+      const buttons = group.querySelectorAll(".option-btn");
+      buttons.forEach(btn => {
+        btn.addEventListener("click", () => {
+          buttons.forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          onSelect(btn.dataset.value);
+        });
+      });
+    }
+
+    setupGroup("mood-options", (val) => selectedMood = val);
+    setupGroup("time-options", (val) => selectedTime = val);
+    setupGroup("budget-options", (val) => selectedBudget = val);
+
+    const pickBtn = document.getElementById("pick-btn");
+    const resultBox = document.getElementById("result-box");
+    const resultTitle = document.getElementById("result-title");
+    const resultDesc = document.getElementById("result-desc");
+    const resultTag = document.getElementById("result-tag");
+    const resultBudget = document.getElementById("result-budget");
+    const resultNote = document.getElementById("result-note");
+    const favBtn = document.getElementById("fav-btn");
+    const favList = document.getElementById("fav-list");
+    const favCount = document.getElementById("fav-count");
+
+    function updateFavButton() {
+      if (!currentItem) return;
+      const exists = favorites.some(item => item.title === currentItem.title);
+      if (exists) {
+        favBtn.textContent = "♥ Favorilerde";
+        favBtn.classList.add("saved");
+      } else {
+        favBtn.textContent = "♡ Favorilere Kaydet";
+        favBtn.classList.remove("saved");
+      }
+    }
+
+    function renderFavorites() {
+      favCount.textContent = favorites.length;
+      if (favorites.length === 0) {
+        favList.innerHTML = '<div class="empty-fav">Henüz favori eklemedin. Beğendiğin rotaları kaydet!</div>';
+        return;
+      }
+      favList.innerHTML = "";
+      favorites.forEach((item, index) => {
+        const div = document.createElement("div");
+        div.className = "fav-item";
+        div.innerHTML = `
+          <span class="fav-item-title">${item.title}</span>
+          <button class="remove-btn" title="Kaldır">✕</button>
+        `;
+        div.querySelector(".remove-btn").addEventListener("click", () => {
+          favorites.splice(index, 1);
+          localStorage.setItem("ankaraFavs", JSON.stringify(favorites));
+          renderFavorites();
+          updateFavButton();
+        });
+        favList.appendChild(div);
+      });
+    }
+
+    pickBtn.addEventListener("click", () => {
+      const baseList = suggestions[selectedMood][selectedTime];
+      let pool = selectedBudget === "hepsi"
+        ? baseList
+        : baseList.filter(item => item.budget === selectedBudget);
+
+      let noteText = "";
+      if (pool.length === 0) {
+        pool = baseList;
+        noteText = "Bu bütçede tam eşleşme bulamadım, sana bu mod için en yakın seçeneği getirdim.";
+      }
+
+      const randomItem = pool[Math.floor(Math.random() * pool.length)];
+      currentItem = randomItem;
+
+      resultBox.classList.remove("show");
+      setTimeout(() => {
+        resultTitle.textContent = randomItem.title;
+        resultDesc.textContent = randomItem.desc;
+        resultTag.textContent = randomItem.tag;
+        resultBudget.textContent = budgetLabels[randomItem.budget];
+        resultNote.textContent = noteText;
+        updateFavButton();
+        resultBox.classList.add("show");
+      }, 80);
+    });
+
+    favBtn.addEventListener("click", () => {
+      if (!currentItem) return;
+      const idx = favorites.findIndex(item => item.title === currentItem.title);
+      if (idx === -1) {
+        favorites.push({ title: currentItem.title, tag: currentItem.tag });
+      } else {
+        favorites.splice(idx, 1);
+      }
+      localStorage.setItem("ankaraFavs", JSON.stringify(favorites));
+      renderFavorites();
+      updateFavButton();
+    });
+
+    renderFavorites();
+  </script>
+</body>
+</html>
